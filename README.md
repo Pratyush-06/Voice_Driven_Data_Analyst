@@ -22,12 +22,12 @@ graph TD
     Client -->|Audio| STT[Deepgram STT]
     STT -->|Transcribed Text| API[Node.js Express API]
 
-    subgraph Intelligence Layer
+    subgraph Intelligence_Layer
         API -->|Prompt + Schema| Cortex[Snowflake Cortex AI]
         Cortex -->|Generated SQL| API
     end
 
-    subgraph Data Layer
+    subgraph Data_Layer
         API -->|Execute SQL| Warehouse[(Snowflake Data Warehouse)]
         Warehouse -->|Query Results| API
     end
