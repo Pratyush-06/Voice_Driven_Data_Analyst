@@ -20,7 +20,7 @@ async function getDeepgramKey() {
 }
 
 // 2. Chat Logic
-async function askQuestion(overrideText = null, isVoice = false) {
+async function askQuestion(overrideText = null) {
   const input = document.getElementById("questionInput");
   const chatBox = document.getElementById("chat-box");
   const question = overrideText || input.value.trim();
@@ -56,8 +56,8 @@ async function askQuestion(overrideText = null, isVoice = false) {
 
     addMessage(botHTML, "bot", false, true); // true = interpret HTML
 
-    // Play Audio logic (Only if input was from Voice)
-    if (data.audio && isVoice) {
+    // Play Audio logic
+    if (data.audio) {
       playAudio(data.audio);
     }
 
@@ -213,7 +213,7 @@ async function sendAudioToDeepgram(audioBlob) {
 
     if (transcript) {
       // Automatically ask
-      askQuestion(transcript, true);
+      askQuestion(transcript);
     } else {
       addMessage("No speech detected.", "bot");
     }

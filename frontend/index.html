@@ -4,48 +4,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snowflake Cortex Analyst - AI Data Assistant</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Snowflake Cortex Analyst - AI-Powered Data Intelligence</title>
+  <meta name="description"
+    content="Transform your data analysis with voice-powered AI. Get instant insights from your Snowflake data using natural language." />
+  <link rel="stylesheet" href="landing.css" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide-static/font/lucide.css" rel="stylesheet">
 </head>
 
 <body>
-
-  <div class="chat-container">
-    <header>
-      <h1>
-        <img src="assets/snowflake.svg" alt="Snowflake" class="header-icon" />
-        Cortex Analyst
-      </h1>
-      <div class="status-indicator">
-        <div class="status-dot"></div>
-        <span>Connected</span>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="assets/snowflake.svg" alt="Snowflake" class="nav-logo-icon" />
+        <span class="nav-logo-text">Cortex Analyst</span>
       </div>
-    </header>
-
-    <div id="chat-box">
-      <!-- Welcome message will be added by JavaScript -->
-    </div>
-
-    <div class="input-area">
-      <input 
-        type="text" 
-        id="questionInput" 
-        placeholder="Ask a question about your data..." 
-        autocomplete="off"
-        aria-label="Message input"
-      />
-      <button class="primary" onclick="askQuestion()" aria-label="Send message">
-        <img src="assets/send.svg" alt="" />
-        Send
-      </button>
-      <button id="mic-btn" onclick="toggleVoice()" aria-label="Voice input">
-        <img src="assets/mic.svg" alt="" />
-        <span class="btn-text">Speak</span>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#benefits" class="nav-link">Benefits</a>
+        <a href="chat.html" class="nav-link-cta">Launch Chat</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
     </div>
-  </div>
+  </nav>
 
-  <script src="script.js"></script>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="icon-sparkles"></i>
+          <span>Powered by Snowflake Cortex AI</span>
+        </div>
+
+        <h1 class="hero-title">
+          Transform Data Into
+          <span class="hero-title-gradient">Decisions</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Skip the SQL. Just ask. Get instant insights from your Snowflake data warehouse using natural language or
+          voice commands.
+        </p>
+
+        <div class="hero-actions">
+          <a href="chat.html" class="btn btn-primary">
+            <i class="icon-zap"></i>
+            <span>Start Analyzing</span>
+          </a>
+          <button class="btn btn-secondary" onclick="scrollToSection('how-it-works')">
+            <i class="icon-play"></i>
+            <span>See How It Works</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value">10x</div>
+            <div class="hero-stat-label">Faster Insights</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">Zero</div>
+            <div class="hero-stat-label">SQL Required</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">24/7</div>
+            <div class="hero-stat-label">Available</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-card">
+          <img
+            src="https://pixabay.com/get/gae88b8feab1a81d904d9d27e525edddb3a6ce288e2de19e48f5fabe9221223cde34da472df10fbeb4d5c8fb082719198.svg"
+            alt="Abstract technology network by TheDigitalArtist on Pixabay" class="hero-visual-bg"
+            style="width: 100%; height: auto;" />
+        </div>
+        <div class="hero-visual-float hero-visual-float-1">
+          <i class="icon-message-square"></i>
+          <span>"Show me sales trends"</span>
+        </div>
+        <div class="hero-visual-float hero-visual-float-2">
+          <i class="icon-mic"></i>
+          <span>Voice enabled</span>
+        </div>
+        <div class="hero-visual-float hero-visual-float-3">
+          <i class="icon-trending-up"></i>
+          <span>+127% growth</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="icon-sparkles"></i>
+          <span>Key Features</span>
+        </div>
+        <h2 class="section-title">Everything You Need for Data Intelligence</h2>
+        <p class="section-subtitle">Powerful AI capabilities designed for modern data teams</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="icon-message-square"></i>
+          </div>
+          <h3 class="feature-title">Natural Language Queries</h3>
+          <p class="feature-description">Ask questions in plain English. No SQL knowledge required. Get answers
+            instantly.</p>
+        </div>
+
+        <div class="feature-card feature-card-highlight">
+          <div class="feature-icon">
+            <i class="icon-mic"></i>
+          </div>
+          <h3 class="feature-title">Voice Commands</h3>
+          <p class="feature-description">Speak your questions naturally. Powered by Deepgram for accurate speech
+            recognition.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="icon-zap"></i>
+          </div>
+          <h3 class="feature-title">Lightning Fast</h3>
+          <p class="feature-description">Real-time analysis on your Snowflake data. Get insights in seconds, not hours.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="icon-brain-circuit"></i>
+          </div>
+          <h3 class="feature-title">AI-Powered Context</h3>
+          <p class="feature-description">Cortex AI understands your data schema and generates optimized queries
+            automatically.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="icon-shield-check"></i>
+          </div>
+          <h3 class="feature-title">Enterprise Security</h3>
+          <p class="feature-description">Built on Snowflake's secure platform. Your data never leaves your environment.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="icon-volume-2"></i>
+          </div>
+          <h3 class="feature-title">Audio Responses</h3>
+          <p class="feature-description">Hear your insights. Natural voice responses powered by Murf AI text-to-speech.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="icon-workflow"></i>
+          <span>How It Works</span>
+        </div>
+        <h2 class="section-title">Three Simple Steps to Insights</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="icon-message-circle"></i>
+            </div>
+            <h3 class="step-title">Ask Your Question</h3>
+            <p class="step-description">Type or speak your question naturally. "Show me total orders last month" or
+              "What are top selling products?"</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-visual-card">
+              <div class="step-visual-input">
+                <i class="icon-search"></i>
+                <span>Show me revenue trends...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step step-reverse">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="icon-brain-circuit"></i>
+            </div>
+            <h3 class="step-title">AI Processes Your Request</h3>
+            <p class="step-description">Cortex AI understands your intent, generates optimized SQL, and executes against
+              your Snowflake data.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-visual-card">
+              <div class="step-visual-code">
+                <div class="code-line"><span class="code-keyword">SELECT</span> <span class="code-text">revenue,
+                    month</span></div>
+                <div class="code-line"><span class="code-keyword">FROM</span> <span class="code-text">orders</span>
+                </div>
+                <div class="code-line"><span class="code-keyword">WHERE</span> <span class="code-text">year =
+                    2024</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="icon-sparkles"></i>
+            </div>
+            <h3 class="step-title">Get Instant Insights</h3>
+            <p class="step-description">Receive clear, actionable answers in seconds. Results displayed visually with
+              voice narration available.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-visual-card">
+              <div class="step-visual-result">
+                <i class="icon-trending-up"></i>
+                <div class="result-text">Revenue increased by <strong>32%</strong> last month</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="section benefits" id="benefits">
+    <div class="container">
+      <div class="benefits-layout">
+        <div class="benefits-content">
+          <div class="section-badge">
+            <i class="icon-star"></i>
+            <span>Why Choose Us</span>
+          </div>
+          <h2 class="section-title">Built for Modern Data Teams</h2>
+          <p class="benefits-intro">Empower everyone in your organization to make data-driven decisions without
+            technical barriers.</p>
+
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="icon-users"></i>
+              </div>
+              <div class="benefit-text">
+                <h4>Democratize Data Access</h4>
+                <p>Enable non-technical users to query data independently</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="icon-clock"></i>
+              </div>
+              <div class="benefit-text">
+                <h4>Save Time & Resources</h4>
+                <p>Reduce dependency on data analysts and SQL experts</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="icon-trending-up"></i>
+              </div>
+              <div class="benefit-text">
+                <h4>Faster Decision Making</h4>
+                <p>Get insights in seconds instead of days or weeks</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="icon-shield"></i>
+              </div>
+              <div class="benefit-text">
+                <h4>Enterprise Grade Security</h4>
+                <p>Built on Snowflake with SOC 2 Type II compliance</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="chat.html" class="btn btn-primary btn-lg">
+            <i class="icon-arrow-right"></i>
+            <span>Try It Now</span>
+          </a>
+        </div>
+
+        <div class="benefits-visual">
+          <img
+            src="https://pixabay.com/get/g71d6feaf4ec8ac0420f5870cec79efe54defc69e717e1543b4ff624fa9c2c29257b1c1fb8ccffd640b7f20581fd60e00.svg"
+            alt="Data analysis by Mohamed_hassan on Pixabay" class="benefits-image"
+            style="width: 100%; height: auto;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Transform Your Data Analysis?</h2>
+          <p class="cta-subtitle">Start getting instant insights from your Snowflake data in minutes.</p>
+          <div class="cta-actions">
+            <a href="chat.html" class="btn btn-primary btn-lg">
+              <i class="icon-message-square"></i>
+              <span>Start Chatting</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="assets/snowflake.svg" alt="Snowflake" class="footer-logo" />
+          <span class="footer-brand-text">Cortex Analyst</span>
+          <p class="footer-tagline">AI-powered data intelligence for everyone</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4 class="footer-title">Product</h4>
+            <a href="#features" class="footer-link">Features</a>
+            <a href="#how-it-works" class="footer-link">How It Works</a>
+            <a href="#benefits" class="footer-link">Benefits</a>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-title">Resources</h4>
+            <a href="#" class="footer-link">Documentation</a>
+            <a href="#" class="footer-link">API Reference</a>
+            <a href="#" class="footer-link">Support</a>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-title">Company</h4>
+            <a href="#" class="footer-link">About</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="#" class="footer-link">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2024 Snowflake Cortex Analyst. Built with ❄️ and AI.</p>
+        <div class="footer-social">
+          <span class="footer-powered">Powered by Snowflake Cortex, Deepgram & Murf AI</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
 </body>
 
 </html>
