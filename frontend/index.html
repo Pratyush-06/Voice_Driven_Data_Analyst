@@ -1,29 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <title>Voice / Chat Data Analyst</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowflake Cortex Analyst - AI Data Assistant</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <div class="chat-container">
-    <h2>Chat with Snowflake Data ❄️</h2>
+    <header>
+      <h1>
+        <img src="assets/snowflake.svg" alt="Snowflake" class="header-icon" />
+        Cortex Analyst
+      </h1>
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>Connected</span>
+      </div>
+    </header>
 
-    <div id="chat-box"></div>
+    <div id="chat-box">
+      <!-- Welcome message will be added by JavaScript -->
+    </div>
 
     <div class="input-area">
-      <input
-        type="text"
-        id="questionInput"
-        placeholder="Ask something like: total orders"
+      <input 
+        type="text" 
+        id="questionInput" 
+        placeholder="Ask a question about your data..." 
+        autocomplete="off"
+        aria-label="Message input"
       />
-      <button onclick="askQuestion()">Send</button>
-      <button onclick="startVoice()">🎤 Speak</button>
-
+      <button class="primary" onclick="askQuestion()" aria-label="Send message">
+        <img src="assets/send.svg" alt="" />
+        Send
+      </button>
+      <button id="mic-btn" onclick="toggleVoice()" aria-label="Voice input">
+        <img src="assets/mic.svg" alt="" />
+        <span class="btn-text">Speak</span>
+      </button>
     </div>
   </div>
 
   <script src="script.js"></script>
 </body>
+
 </html>

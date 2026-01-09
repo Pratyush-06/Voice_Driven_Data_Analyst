@@ -1,104 +1,232 @@
-async function askQuestion() {
+let mediaRecorder;
+let audioChunks = [];
+let isRecording = false;
+
+// Initialize with welcome message
+document.addEventListener('DOMContentLoaded', () => {
+  addMessage("Hello! I'm your AI Data Analyst. Ask me about your <b>Orders</b> data.", "bot", false, true);
+});
+
+// 1. Fetch Deepgram Key (Ephemeral/Proxy in production, Env key here)
+async function getDeepgramKey() {
+  try {
+    const res = await fetch("/api/deepgram-token");
+    const data = await res.json();
+    return data.key;
+  } catch (err) {
+    console.error("Failed to get Deepgram key", err);
+    return null;
+  }
+}
+
+// 2. Chat Logic
+async function askQuestion(overrideText = null, isVoice = false) {
   const input = document.getElementById("questionInput");
   const chatBox = document.getElementById("chat-box");
+  const question = overrideText || input.value.trim();
 
-  const question = input.value.trim();
   if (!question) return;
 
-  // Show user message
-  chatBox.innerHTML += `
-    <div class="message user">You: ${question}</div>
-  `;
+  // Add User Message
+  addMessage(question, "user");
   input.value = "";
 
+  // Loading indicator...
+  const loadingId = addMessage("Thinking...", "bot", true);
+
   try {
-    const response = await fetch("http://localhost:3000/api/ask", {
+    const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
 
     const data = await response.json();
-    console.log("FRONTEND RECEIVED:", data);
 
+    // Remove loading
+    const loadingElem = document.getElementById(loadingId);
+    if (loadingElem) loadingElem.remove();
+
+    // Show Answer
     let botHTML = "";
-
-    // ✅ ALWAYS prefer answer
     if (data.answer) {
       botHTML += `<div>${data.answer}</div>`;
     }
+    if (!botHTML) botHTML = "I didn't get that.";
 
-    // ✅ Show data table if rows exist
-    if (data.rows && data.rows.length > 0) {
-      botHTML += `<pre>${JSON.stringify(data.rows, null, 2)}</pre>`;
+    addMessage(botHTML, "bot", false, true); // true = interpret HTML
+
+    // Play Audio logic (Only if input was from Voice)
+    if (data.audio && isVoice) {
+      playAudio(data.audio);
     }
-
-    // ✅ Final fallback (very rare)
-    if (!botHTML) {
-      botHTML = "I couldn’t understand that. Try another question.";
-    }
-
-    chatBox.innerHTML += `
-      <div class="message bot">Bot: ${botHTML}</div>
-    `;
-
-    chatBox.scrollTop = chatBox.scrollHeight;
 
   } catch (err) {
-    chatBox.innerHTML += `
-      <div class="message bot">Bot: Server error. Try again.</div>
-    `;
+    console.error(err);
+    const loadingElem = document.getElementById(loadingId);
+    if (loadingElem) loadingElem.remove();
+    addMessage("Error connecting to server.", "bot");
   }
 }
-let mediaRecorder;
-let audioChunks = [];
+
+// Helper: Add message to chat
+function addMessage(text, sender, isLoading = false, isHTML = false) {
+  const chatBox = document.getElementById("chat-box");
+
+  // Create message wrapper
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("message-wrapper", sender);
+  if (isLoading) wrapper.id = "msg-" + Date.now();
+
+  // Create avatar
+  const avatar = document.createElement("div");
+  avatar.classList.add("avatar", sender);
+  if (sender === "bot") {
+    const avatarImg = document.createElement("img");
+    avatarImg.src = "assets/bot.svg";
+    avatarImg.alt = "AI Assistant";
+    avatar.appendChild(avatarImg);
+  }
+
+  // Create message content container
+  const contentContainer = document.createElement("div");
+  contentContainer.style.flex = "1";
+
+  // Create message bubble
+  const message = document.createElement("div");
+  message.classList.add("message", sender);
+  if (isLoading) {
+    message.classList.add("loading");
+    message.innerHTML = `<span>Analyzing</span><div class="typing-indicator"><span></span><span></span><span></span></div>`;
+  } else {
+    if (isHTML) message.innerHTML = text;
+    else message.innerText = text;
+  }
+
+  contentContainer.appendChild(message);
+
+  // Add timestamp for non-loading messages
+  if (!isLoading) {
+    const time = document.createElement("div");
+    time.classList.add("message-time");
+    time.innerText = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    contentContainer.appendChild(time);
+  }
+
+  // Assemble wrapper
+  wrapper.appendChild(avatar);
+  wrapper.appendChild(contentContainer);
+
+  chatBox.appendChild(wrapper);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  return wrapper.id;
+}
+
+// Helper: Play Audio
+function playAudio(audioData) {
+  if (!audioData) return;
+  console.log("🎵 Playing audio...", audioData.substring(0, 50) + "...");
+
+  let src = "";
+  if (audioData.startsWith("http")) {
+    src = audioData;
+  } else {
+    src = "data:audio/mp3;base64," + audioData;
+  }
+
+  const audio = new Audio(src);
+  audio.play().catch(e => console.error("❌ Audio play failed", e));
+}
+
+// 3. Voice Logic
+async function toggleVoice() {
+  if (isRecording) {
+    stopVoice();
+  } else {
+    startVoice();
+  }
+}
 
 async function startVoice() {
+  const micBtn = document.getElementById("mic-btn");
   audioChunks = [];
 
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  mediaRecorder = new MediaRecorder(stream);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
 
-  mediaRecorder.start();
-  console.log("🎙 Recording started");
+    mediaRecorder.start();
+    isRecording = true;
+    micBtn.classList.add("recording");
+    micBtn.innerHTML = '<img src="assets/mic.svg" alt="" /><span class="btn-text">Stop</span>';
 
-  mediaRecorder.ondataavailable = (event) => {
-    audioChunks.push(event.data);
-  };
+    mediaRecorder.ondataavailable = (event) => {
+      audioChunks.push(event.data);
+    };
 
-  mediaRecorder.onstop = async () => {
-    console.log("🎙 Recording stopped");
+    mediaRecorder.onstop = async () => {
+      const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+      await sendAudioToDeepgram(audioBlob);
+    };
 
-    const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
-    sendAudioToDeepgram(audioBlob);
-  };
-
-  // Auto-stop after 5 seconds
-  setTimeout(() => {
-    mediaRecorder.stop();
-  }, 5000);
+  } catch (err) {
+    console.error("Mic error:", err);
+    alert("Microphone access denied.");
+  }
 }
+
+function stopVoice() {
+  if (mediaRecorder && isRecording) {
+    mediaRecorder.stop();
+    isRecording = false;
+    const micBtn = document.getElementById("mic-btn");
+    micBtn.classList.remove("recording");
+    micBtn.innerHTML = '<img src="assets/mic.svg" alt="" /><span class="btn-text">Speak</span>';
+  }
+}
+
 async function sendAudioToDeepgram(audioBlob) {
-  const response = await fetch(
-    "https://api.deepgram.com/v1/listen?model=nova-2&language=en",
-    {
+  const key = await getDeepgramKey();
+  if (!key) {
+    addMessage("Error: No key for voice.", "bot");
+    return;
+  }
+
+  addMessage("Listening...", "bot", true); // Temporary status
+
+  try {
+    const response = await fetch("https://api.deepgram.com/v1/listen?model=nova-2&language=en", {
       method: "POST",
       headers: {
-        "Authorization": "Token YOUR_DEEPGRAM_API_KEY",
+        "Authorization": `Token ${key}`,
         "Content-Type": "audio/webm",
       },
       body: audioBlob,
+    });
+
+    const data = await response.json();
+    const transcript = data.results?.channels[0]?.alternatives[0]?.transcript;
+
+    // Remove "Listening..." message wrapper
+    const lastMsg = document.querySelector(".message-wrapper.bot:last-child");
+    if (lastMsg && lastMsg.querySelector(".message")?.innerText === "Listening...") lastMsg.remove();
+
+    if (transcript) {
+      // Automatically ask
+      askQuestion(transcript, true);
+    } else {
+      addMessage("No speech detected.", "bot");
     }
-  );
 
-  const data = await response.json();
-  console.log("🎧 Deepgram response:", data);
-
-  const transcript =
-    data.results?.channels[0]?.alternatives[0]?.transcript;
-
-  if (transcript) {
-    document.getElementById("questionInput").value = transcript;
-    askQuestion(); // 🔥 reuse your existing text flow
+  } catch (err) {
+    console.error("Deepgram error:", err);
+    addMessage("Voice processing failed.", "bot");
   }
 }
+
+// Allow Enter key to send
+document.getElementById("questionInput").addEventListener("keypress", function (e) {
+  if (e.key === "Enter") {
+    askQuestion();
+  }
+});

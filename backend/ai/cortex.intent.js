@@ -46,8 +46,29 @@ SELECT snowflake.cortex.complete(
   }
 
   // Otherwise treat as text
+  const textResponse = response.trim();
+
+  // Generate Audio
+  let audioData = null;
+  try {
+    console.log("🔊 Generating TTS for:", textResponse);
+    const { generateSpeech } = await import("../services/murf.service.js");
+    const speechResult = await generateSpeech(textResponse);
+
+    console.log("🔊 Murf Result keys:", Object.keys(speechResult || {}));
+
+    if (speechResult?.encodedAudio) {
+      audioData = speechResult.encodedAudio;
+    } else if (speechResult?.audioFile) {
+      audioData = speechResult.audioFile;
+    }
+  } catch (e) {
+    console.error("❌ TTS generation failed:", e.message);
+  }
+
   return {
     type: "text",
-    text: response.trim(),
+    text: textResponse,
+    audio: audioData
   };
 }

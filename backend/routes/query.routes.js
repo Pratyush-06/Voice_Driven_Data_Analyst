@@ -21,23 +21,40 @@ router.post("/ask", async (req, res) => {
   try {
     const ai = await generateAIResponse(question);
 
-    // TEXT reply
+    // Generate Audio for the final answer (Text or SQL-result)
+    let finalAnswer = "";
     if (ai.type === "text") {
-      return res.json({
-        question,
-        answer: ai.text,
-      });
+      finalAnswer = ai.text;
+    } else {
+      // SQL reply
+      const rows = await executeQuery(ai.sql);
+      finalAnswer = generateAnswerFromResult(ai.sql, rows);
     }
 
-    // SQL reply
-    const rows = await executeQuery(ai.sql);
-
-    const answer = generateAnswerFromResult(ai.sql, rows);
+    // Call Murf
+    let audioData = null;
+    try {
+      if (ai.audio) { // If already generated (e.g. for text intent)
+        audioData = ai.audio;
+      } else {
+        console.log("🔊 Generating TTS for result:", finalAnswer);
+        const { generateSpeech } = await import("../services/murf.service.js");
+        const speechResult = await generateSpeech(finalAnswer);
+        if (speechResult?.encodedAudio) {
+          audioData = speechResult.encodedAudio;
+        } else if (speechResult?.audioFile) {
+          audioData = speechResult.audioFile;
+        }
+      }
+    } catch (e) {
+      console.error("TTS Error:", e.message);
+    }
 
     res.json({
       question,
-      answer,
-      rows,
+      answer: finalAnswer,
+      rows: ai.rows || [], // If we had rows from SQL
+      audio: audioData
     });
 
   } catch (err) {
