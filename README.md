@@ -13,25 +13,26 @@ This system leverages **Snowflake Cortex** to translate natural language intent 
 
 ## 🏗️ System Architecture
 
-Unlike standard chatbots, this application orchestrates a **Retrieval-Augmented Generation (RAG)** style workflow for structured data.
+Unlike standard chatbots, this application orchestrates a **Retrieval-Augmented Generation (RAG)-style workflow for structured data**, where AI reasoning is combined with live SQL execution on Snowflake.
 
 ```mermaid
 graph TD
-    User((User)) -->|Voice Input| Client[Frontend Interface]
-    Client -->|Audio Stream| STT[Deepgram STT]
+    User((User)) -->|Voice / Text Input| Client[Frontend Interface]
+
+    Client -->|Audio| STT[Deepgram STT]
     STT -->|Transcribed Text| API[Node.js Express API]
-    
-    subgraph "Intelligence Layer"
-    API -->|Prompt + Schema| Cortex[Snowflake Cortex AI]
-    Cortex -->|Generated SQL| API
+
+    subgraph Intelligence Layer
+        API -->|Prompt + Schema| Cortex[Snowflake Cortex AI]
+        Cortex -->|Generated SQL| API
     end
-    
-    subgraph "Data Layer"
-    API -->|Execute SQL| Warehouse[(Snowflake DB)]
-    Warehouse -->|Raw JSON Data| API
+
+    subgraph Data Layer
+        API -->|Execute SQL| Warehouse[(Snowflake Data Warehouse)]
+        Warehouse -->|Query Results| API
     end
-    
-    API -->|Natural Language Summary| Client
+
+    API -->|Natural Language Answer| Client
     API -->|Text| TTS[Murf API]
     TTS -->|Audio Response| Client
 
