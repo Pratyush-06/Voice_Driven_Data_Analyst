@@ -11,7 +11,7 @@ This system leverages **Snowflake Cortex** to translate natural language intent 
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 Unlike standard chatbots, this application orchestrates a **Retrieval-Augmented Generation (RAG)** style workflow for structured data.
 
@@ -78,14 +78,6 @@ The system is connected to the TPCH dataset. Try asking:
     "Show me the latest 5 orders."
 
     "Which customer has the highest order price?"
-
-🔮 Future Roadmap
-
-    [ ] Visualization: Auto-generate charts (Chart.js) based on result data types.
-
-    [ ] Streaming Voice: Implement WebRTC for the input layer to reduce start-of-speech latency.
-
-    [ ] Context Awareness: Allow follow-up questions (e.g., "Filter that by 2023").
 
 📄 License
 
