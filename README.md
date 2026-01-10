@@ -11,7 +11,7 @@ This system leverages **Snowflake Cortex** to translate natural language intent 
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 Unlike standard chatbots, this application orchestrates a **Retrieval-Augmented Generation (RAG)-style workflow for structured data**, where AI reasoning is combined with live SQL execution on Snowflake.
 

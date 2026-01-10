@@ -34,10 +34,10 @@ router.post("/ask", async (req, res) => {
     // Call Murf
     let audioData = null;
     try {
-      if (ai.audio) { // If already generated (e.g. for text intent)
+      if (ai.audio) { 
         audioData = ai.audio;
       } else {
-        console.log("🔊 Generating TTS for result:", finalAnswer);
+        console.log("Generating TTS for result:", finalAnswer);
         const { generateSpeech } = await import("../services/murf.service.js");
         const speechResult = await generateSpeech(finalAnswer);
         if (speechResult?.encodedAudio) {

@@ -29,7 +29,7 @@ SELECT snowflake.cortex.complete(
   const rows = await executeQuery(cortexSQL);
   const response = rows[0]?.RESPONSE;
 
-  console.log("🧠 Cortex raw response:\n", response);
+  console.log("\Cortex raw response:\n", response);
 
   if (!response) {
     return { type: "text", text: "I couldn’t understand that." };
@@ -51,11 +51,11 @@ SELECT snowflake.cortex.complete(
   // Generate Audio
   let audioData = null;
   try {
-    console.log("🔊 Generating TTS for:", textResponse);
+    console.log("Generating TTS for:", textResponse);
     const { generateSpeech } = await import("../services/murf.service.js");
     const speechResult = await generateSpeech(textResponse);
 
-    console.log("🔊 Murf Result keys:", Object.keys(speechResult || {}));
+    console.log("Murf Result keys:", Object.keys(speechResult || {}));
 
     if (speechResult?.encodedAudio) {
       audioData = speechResult.encodedAudio;
@@ -63,7 +63,7 @@ SELECT snowflake.cortex.complete(
       audioData = speechResult.audioFile;
     }
   } catch (e) {
-    console.error("❌ TTS generation failed:", e.message);
+    console.error("TTS generation failed:", e.message);
   }
 
   return {
