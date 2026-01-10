@@ -20,7 +20,7 @@ async function getDeepgramKey() {
 }
 
 // 2. Chat Logic
-async function askQuestion(overrideText = null) {
+async function askQuestion(overrideText = null, isVoice = false) {
   const input = document.getElementById("questionInput");
   const chatBox = document.getElementById("chat-box");
   const question = overrideText || input.value.trim();
@@ -56,8 +56,8 @@ async function askQuestion(overrideText = null) {
 
     addMessage(botHTML, "bot", false, true); // true = interpret HTML
 
-    // Play Audio logic
-    if (data.audio) {
+    // Play Audio logic (Only if input was from Voice)
+    if (data.audio && isVoice) {
       playAudio(data.audio);
     }
 
@@ -192,7 +192,7 @@ async function sendAudioToDeepgram(audioBlob) {
     return;
   }
 
-  addMessage("Listening...", "bot", true); // Temporary status
+  const loadingId = addMessage("Listening...", "bot", true); // Temporary status
 
   try {
     const response = await fetch("https://api.deepgram.com/v1/listen?model=nova-2&language=en", {
@@ -207,13 +207,13 @@ async function sendAudioToDeepgram(audioBlob) {
     const data = await response.json();
     const transcript = data.results?.channels[0]?.alternatives[0]?.transcript;
 
-    // Remove "Listening..." message wrapper
-    const lastMsg = document.querySelector(".message-wrapper.bot:last-child");
-    if (lastMsg && lastMsg.querySelector(".message")?.innerText === "Listening...") lastMsg.remove();
+    // Remove "Listening..." message by ID
+    const loadingElem = document.getElementById(loadingId);
+    if (loadingElem) loadingElem.remove();
 
     if (transcript) {
       // Automatically ask
-      askQuestion(transcript);
+      askQuestion(transcript, true);
     } else {
       addMessage("No speech detected.", "bot");
     }
