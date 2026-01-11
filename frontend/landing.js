@@ -12,13 +12,13 @@ const nav = document.querySelector('.nav');
 
 window.addEventListener('scroll', () => {
   const currentScroll = window.pageYOffset;
-  
+
   if (currentScroll > 100) {
     nav.classList.add('scrolled');
   } else {
     nav.classList.remove('scrolled');
   }
-  
+
   lastScroll = currentScroll;
 });
 
@@ -49,7 +49,18 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe all animated elements
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load saved language or default to English
+  const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+  await i18n.loadLanguage(savedLang);
+
+  // Update button to show current language
+  const langIndex = languages.findIndex(l => l.code === savedLang);
+  if (langIndex !== -1) {
+    currentLangIndex = langIndex;
+    document.getElementById('currentLang').textContent = languages[langIndex].short;
+  }
+
   const animatedElements = document.querySelectorAll('.feature-card, .step, .benefit-item');
   animatedElements.forEach(el => {
     el.style.opacity = '0';
@@ -72,3 +83,33 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// Language switcher for landing page
+const languageBtn = document.getElementById('languageBtn');
+const languages = [
+  { code: 'en', name: 'English', short: 'EN' },
+  { code: 'es', name: 'Español', short: 'ES' },
+  { code: 'fr', name: 'Français', short: 'FR' },
+  { code: 'de', name: 'Deutsch', short: 'DE' },
+  { code: 'it', name: 'Italiano', short: 'IT' },
+  { code: 'ja', name: '日本語', short: 'JA' },
+  { code: 'hi', name: 'हिन्दी', short: 'HI' }
+];
+
+let currentLangIndex = 0;
+
+if (languageBtn) {
+  languageBtn.addEventListener('click', async () => {
+    // Cycle to next language
+    currentLangIndex = (currentLangIndex + 1) % languages.length;
+    const newLang = languages[currentLangIndex];
+
+    // Update button text
+    document.getElementById('currentLang').textContent = newLang.short;
+
+    // Load new language
+    await i18n.loadLanguage(newLang.code);
+
+    console.log(`Language switched to: ${newLang.name}`);
+  });
+}

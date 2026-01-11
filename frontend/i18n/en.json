@@ -1,0 +1,46 @@
+{
+    "nav": {
+        "features": "Features",
+        "howItWorks": "How It Works",
+        "benefits": "Benefits",
+        "launchChat": "Launch Chat"
+    },
+    "chat": {
+        "title": "Cortex Analyst",
+        "connected": "Connected",
+        "placeholder": "Ask a question about your data...",
+        "send": "Send",
+        "speak": "Speak",
+        "stop": "Stop",
+        "listening": "Listening...",
+        "thinking": "Thinking...",
+        "analyzing": "Analyzing",
+        "welcome": "Hello! I'm your AI Data Analyst. Ask me about your <b>Orders</b> data."
+    },
+    "hero": {
+        "badge": "Powered by Snowflake Cortex AI",
+        "title": "Transform Data Into",
+        "titleGradient": "Decisions",
+        "subtitle": "Skip the SQL. Just ask. Get instant insights from your Snowflake data warehouse using natural language or voice commands.",
+        "startAnalyzing": "Start Analyzing",
+        "seeHowItWorks": "See How It Works",
+        "fasterInsights": "Faster Insights",
+        "sqlRequired": "SQL Required",
+        "available": "Available"
+    },
+    "features": {
+        "badge": "Key Features",
+        "title": "Everything You Need for Data Intelligence",
+        "subtitle": "Powerful AI capabilities designed for modern data teams"
+    },
+    "howItWorks": {
+        "badge": "How It Works",
+        "title": "Simple. Powerful. Intelligent.",
+        "subtitle": "Get started in three easy steps"
+    },
+    "benefits": {
+        "badge": "Benefits",
+        "title": "Why Choose Cortex Analyst",
+        "subtitle": "Transform how your team works with data"
+    }
+}

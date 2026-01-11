@@ -156,6 +156,29 @@ header h1 {
   letter-spacing: 0.05em;
 }
 
+#language-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  outline: none;
+  cursor: pointer;
+  margin-right: 8px;
+  font-family: inherit;
+}
+
+#language-select:hover {
+  border-color: var(--color-border-hover);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#language-select option {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
 .status-dot {
   width: 8px;
   height: 8px;
@@ -522,6 +545,10 @@ pre {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
+  body {
+    height: 100dvh; /* Use dynamic viewport height for mobile */
+  }
+
   .chat-container {
     width: 100%;
     height: 100dvh;
@@ -532,10 +559,14 @@ pre {
 
   header {
     padding: var(--space-md) var(--space-lg);
+    flex-wrap: wrap;
+    gap: var(--space-sm);
   }
 
   header h1 {
     font-size: 1rem;
+    flex: 1;
+    min-width: 150px;
   }
 
   .header-icon {
@@ -543,13 +574,30 @@ pre {
     height: 20px;
   }
 
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: var(--space-xs);
+  }
+
+  #language-select {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+    max-width: 120px;
+  }
+
   #chat-box {
     padding: var(--space-lg);
     gap: var(--space-md);
+    /* Ensure proper scrolling on mobile */
+    -webkit-overflow-scrolling: touch;
   }
 
   .message-wrapper {
-    max-width: 90%;
+    max-width: 95%;
   }
 
   .avatar {
@@ -565,29 +613,58 @@ pre {
   .message {
     padding: var(--space-md) var(--space-md);
     font-size: 0.875rem;
+    max-width: 100%;
   }
 
   .input-area {
     padding: var(--space-md);
     padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
-    flex-wrap: wrap;
+    gap: var(--space-sm);
+    flex-wrap: nowrap;
   }
 
   input[type="text"] {
-    width: 100%;
-    order: 1;
-    font-size: 1rem;
+    flex: 1;
+    min-width: 0; /* Allow input to shrink */
+    font-size: 16px; /* Prevent zoom on iOS */
+    padding: var(--space-md);
   }
 
   button {
-    flex: 1;
-    order: 2;
     padding: var(--space-md);
     font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  button.primary {
+    min-width: 60px;
+  }
+
+  #mic-btn {
+    min-width: 70px;
+  }
+
+  .btn-text {
+    display: inline; /* Show text on mobile */
   }
 
   .status-indicator {
     font-size: 0.6875rem;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Improve touch targets */
+  button, input, select {
+    min-height: 44px; /* iOS recommended touch target */
+  }
+
+  /* Better message spacing on small screens */
+  .message-time {
+    font-size: 0.625rem;
   }
 }
 

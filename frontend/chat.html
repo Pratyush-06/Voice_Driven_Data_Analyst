@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Snowflake Cortex Analyst - AI Data Assistant</title>
+  <script src="i18n.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -14,9 +15,18 @@
     <header>
       <h1>
         <img src="assets/snowflake.svg" alt="Snowflake" class="header-icon" />
-        Cortex Analyst
+        <span>Cortex Analyst</span>
       </h1>
       <div class="status-indicator">
+        <select id="language-select" aria-label="Select Language">
+          <option value="en">English (US)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
         <div class="status-dot"></div>
         <span>Connected</span>
       </div>
@@ -27,16 +37,11 @@
     </div>
 
     <div class="input-area">
-      <input 
-        type="text" 
-        id="questionInput" 
-        placeholder="Ask a question about your data..." 
-        autocomplete="off"
-        aria-label="Message input"
-      />
+      <input type="text" id="questionInput" placeholder="Ask a question about your data..." autocomplete="off"
+        aria-label="Message input" />
       <button class="primary" onclick="askQuestion()" aria-label="Send message">
         <img src="assets/send.svg" alt="" />
-        Send
+        <span>Send</span>
       </button>
       <button id="mic-btn" onclick="toggleVoice()" aria-label="Voice input">
         <img src="assets/mic.svg" alt="" />

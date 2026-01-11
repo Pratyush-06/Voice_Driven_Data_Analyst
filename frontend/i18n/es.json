@@ -1,0 +1,46 @@
+{
+    "nav": {
+        "features": "Características",
+        "howItWorks": "Cómo Funciona",
+        "benefits": "Beneficios",
+        "launchChat": "Iniciar Chat"
+    },
+    "chat": {
+        "title": "Analista Cortex",
+        "connected": "Conectado",
+        "placeholder": "Haz una pregunta sobre tus datos...",
+        "send": "Enviar",
+        "speak": "Hablar",
+        "stop": "Detener",
+        "listening": "Escuchando...",
+        "thinking": "Pensando...",
+        "analyzing": "Analizando",
+        "welcome": "¡Hola! Soy tu Analista de Datos IA. Pregúntame sobre tus datos de <b>Pedidos</b>."
+    },
+    "hero": {
+        "badge": "Impulsado por Snowflake Cortex AI",
+        "title": "Transforma Datos en",
+        "titleGradient": "Decisiones",
+        "subtitle": "Olvídate del SQL. Solo pregunta. Obtén información instantánea de tu almacén de datos Snowflake usando lenguaje natural o comandos de voz.",
+        "startAnalyzing": "Comenzar Análisis",
+        "seeHowItWorks": "Ver Cómo Funciona",
+        "fasterInsights": "Información Más Rápida",
+        "sqlRequired": "SQL Requerido",
+        "available": "Disponible"
+    },
+    "features": {
+        "badge": "Características Clave",
+        "title": "Todo lo que Necesitas para Inteligencia de Datos",
+        "subtitle": "Capacidades de IA potentes diseñadas para equipos de datos modernos"
+    },
+    "howItWorks": {
+        "badge": "Cómo Funciona",
+        "title": "Simple. Potente. Inteligente.",
+        "subtitle": "Comienza en tres sencillos pasos"
+    },
+    "benefits": {
+        "badge": "Beneficios",
+        "title": "Por Qué Elegir Cortex Analyst",
+        "subtitle": "Transforma cómo tu equipo trabaja con datos"
+    }
+}

@@ -7,6 +7,7 @@
   <title>Snowflake Cortex Analyst - AI-Powered Data Intelligence</title>
   <meta name="description"
     content="Transform your data analysis with voice-powered AI. Get instant insights from your Snowflake data using natural language." />
+  <script src="i18n.js"></script>
   <link rel="stylesheet" href="landing.css" />
   <link href="https://cdn.jsdelivr.net/npm/lucide-static/font/lucide.css" rel="stylesheet">
 </head>
@@ -20,11 +21,15 @@
         <span class="nav-logo-text">Cortex Analyst</span>
       </div>
       <div class="nav-links">
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#how-it-works" class="nav-link">How It Works</a>
-        <a href="#benefits" class="nav-link">Benefits</a>
-        <a href="chat.html" class="nav-link-cta">Launch Chat</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
+        <a href="#how-it-works" class="nav-link" data-i18n="nav.howItWorks">How It Works</a>
+        <a href="#benefits" class="nav-link" data-i18n="nav.benefits">Benefits</a>
+        <a href="chat.html" class="nav-link-cta" data-i18n="nav.launchChat">Launch Chat</a>
       </div>
+      <button class="language-btn" id="languageBtn" aria-label="Change language">
+        <i class="icon-globe"></i>
+        <span id="currentLang">EN</span>
+      </button>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
         <span></span>
         <span></span>
@@ -45,15 +50,15 @@
       <div class="hero-content">
         <div class="hero-badge">
           <i class="icon-sparkles"></i>
-          <span>Powered by Snowflake Cortex AI</span>
+          <span data-i18n="hero.badge">Powered by Snowflake Cortex AI</span>
         </div>
 
         <h1 class="hero-title">
-          Transform Data Into
-          <span class="hero-title-gradient">Decisions</span>
+          <span data-i18n="hero.title">Transform Data Into</span>
+          <span class="hero-title-gradient" data-i18n="hero.titleGradient">Decisions</span>
         </h1>
 
-        <p class="hero-subtitle">
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
           Skip the SQL. Just ask. Get instant insights from your Snowflake data warehouse using natural language or
           voice commands.
         </p>
@@ -61,48 +66,78 @@
         <div class="hero-actions">
           <a href="chat.html" class="btn btn-primary">
             <i class="icon-zap"></i>
-            <span>Start Analyzing</span>
+            <span data-i18n="hero.startAnalyzing">Start Analyzing</span>
           </a>
           <button class="btn btn-secondary" onclick="scrollToSection('how-it-works')">
             <i class="icon-play"></i>
-            <span>See How It Works</span>
+            <span data-i18n="hero.seeHowItWorks">See How It Works</span>
           </button>
         </div>
 
         <div class="hero-stats">
           <div class="hero-stat">
             <div class="hero-stat-value">10x</div>
-            <div class="hero-stat-label">Faster Insights</div>
+            <div class="hero-stat-label" data-i18n="hero.fasterInsights">Faster Insights</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-value">Zero</div>
-            <div class="hero-stat-label">SQL Required</div>
+            <div class="hero-stat-value">7+</div>
+            <div class="hero-stat-label" data-i18n="hero.languages">Languages</div>
           </div>
           <div class="hero-stat">
             <div class="hero-stat-value">24/7</div>
-            <div class="hero-stat-label">Available</div>
+            <div class="hero-stat-label" data-i18n="hero.available">Available</div>
           </div>
         </div>
       </div>
 
       <div class="hero-visual">
-        <div class="hero-visual-card">
-          <img
-            src="https://pixabay.com/get/gae88b8feab1a81d904d9d27e525edddb3a6ce288e2de19e48f5fabe9221223cde34da472df10fbeb4d5c8fb082719198.svg"
-            alt="Abstract technology network by TheDigitalArtist on Pixabay" class="hero-visual-bg"
-            style="width: 100%; height: auto;" />
-        </div>
-        <div class="hero-visual-float hero-visual-float-1">
-          <i class="icon-message-square"></i>
-          <span>"Show me sales trends"</span>
-        </div>
-        <div class="hero-visual-float hero-visual-float-2">
-          <i class="icon-mic"></i>
-          <span>Voice enabled</span>
-        </div>
-        <div class="hero-visual-float hero-visual-float-3">
-          <i class="icon-trending-up"></i>
-          <span>+127% growth</span>
+        <div class="hero-visual-container">
+          <div class="chat-demo">
+            <div class="chat-demo-header">
+              <div class="chat-demo-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="chat-demo-title">Cortex Analyst</span>
+            </div>
+            <div class="chat-demo-messages">
+              <div class="demo-message bot">
+                <div class="demo-avatar">
+                  <i class="icon-bot"></i>
+                </div>
+                <div class="demo-bubble bot">Hello! Ask me anything</div>
+              </div>
+              <div class="demo-message user">
+                <div class="demo-bubble user">
+                  <span class="typing-text"></span>
+                  <span class="cursor">|</span>
+                </div>
+              </div>
+              <div class="demo-message bot demo-response">
+                <div class="demo-avatar">
+                  <i class="icon-sparkles"></i>
+                </div>
+                <div class="demo-bubble bot">
+                  <div class="demo-metric">
+                    <i class="icon-trending-up"></i>
+                    <span>Revenue: <strong>$1.2M</strong> (+32%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-demo-footer">
+              <div class="language-badges">
+                <span class="lang-badge active">EN</span>
+                <span class="lang-badge">ES</span>
+                <span class="lang-badge">FR</span>
+                <span class="lang-badge">DE</span>
+                <span class="lang-badge">JP</span>
+                <span class="lang-badge">+2</span>
+              </div>
+              <i class="icon-mic"></i>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -114,10 +149,11 @@
       <div class="section-header">
         <div class="section-badge">
           <i class="icon-sparkles"></i>
-          <span>Key Features</span>
+          <span data-i18n="features.badge">Key Features</span>
         </div>
-        <h2 class="section-title">Everything You Need for Data Intelligence</h2>
-        <p class="section-subtitle">Powerful AI capabilities designed for modern data teams</p>
+        <h2 class="section-title" data-i18n="features.title">Everything You Need for Data Intelligence</h2>
+        <p class="section-subtitle" data-i18n="features.subtitle">Powerful AI capabilities designed for modern data
+          teams</p>
       </div>
 
       <div class="features-grid">
@@ -164,6 +200,15 @@
           <h3 class="feature-title">Enterprise Security</h3>
           <p class="feature-description">Built on Snowflake's secure platform. Your data never leaves your environment.
           </p>
+        </div>
+
+        <div class="feature-card feature-card-highlight">
+          <div class="feature-icon">
+            <i class="icon-globe"></i>
+          </div>
+          <h3 class="feature-title">7+ Languages Support</h3>
+          <p class="feature-description">Speak and read in English, Spanish, French, German, Japanese, Hindi, and more.
+            Full UI translation included.</p>
         </div>
 
         <div class="feature-card">
@@ -319,10 +364,74 @@
         </div>
 
         <div class="benefits-visual">
-          <img
-            src="https://pixabay.com/get/g71d6feaf4ec8ac0420f5870cec79efe54defc69e717e1543b4ff624fa9c2c29257b1c1fb8ccffd640b7f20581fd60e00.svg"
-            alt="Data analysis by Mohamed_hassan on Pixabay" class="benefits-image"
-            style="width: 100%; height: auto;" />
+          <div class="hero-features-grid">
+            <div class="hero-feature-badge">
+              <div class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-languages-icon lucide-languages">
+                  <path d="m5 8 6 6" />
+                  <path d="m4 14 6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="m22 22-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg></div>
+              <div class="badge-content">
+                <div class="badge-value">7+</div>
+                <div class="badge-label">Languages</div>
+              </div>
+            </div>
+            <div class="hero-feature-badge">
+              <div class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-audio-lines-icon lucide-audio-lines">
+                  <path d="M2 10v3" />
+                  <path d="M6 6v11" />
+                  <path d="M10 3v18" />
+                  <path d="M14 8v7" />
+                  <path d="M18 5v13" />
+                  <path d="M22 10v3" />
+                </svg></div>
+              <div class="badge-content">
+                <div class="badge-value">Voice</div>
+                <div class="badge-label">Enabled</div>
+              </div>
+            </div>
+            <div class="hero-feature-badge">
+              <div class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-chart-network-icon lucide-chart-network">
+                  <path d="m13.11 7.664 1.78 2.672" />
+                  <path d="m14.162 12.788-3.324 1.424" />
+                  <path d="m20 4-6.06 1.515" />
+                  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                  <circle cx="12" cy="6" r="2" />
+                  <circle cx="16" cy="12" r="2" />
+                  <circle cx="9" cy="15" r="2" />
+                </svg></div>
+              <div class="badge-content">
+                <div class="badge-value">Real-time</div>
+                <div class="badge-label">Analysis</div>
+              </div>
+            </div>
+            <div class="hero-feature-badge">
+              <div class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-bot-message-square-icon lucide-bot-message-square">
+                  <path d="M12 6V2H8" />
+                  <path d="M15 11v2" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path
+                    d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />
+                  <path d="M9 11v2" />
+                </svg></div>
+              <div class="badge-content">
+                <div class="badge-value">AI-Powered</div>
+                <div class="badge-label">Cortex</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

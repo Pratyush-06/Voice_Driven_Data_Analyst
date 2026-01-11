@@ -1,0 +1,31 @@
+{
+    "nav": {
+        "features": "機能",
+        "howItWorks": "仕組み",
+        "benefits": "メリット",
+        "launchChat": "チャットを開始"
+    },
+    "chat": {
+        "title": "Cortex アナリスト",
+        "connected": "接続済み",
+        "placeholder": "データについて質問してください...",
+        "send": "送信",
+        "speak": "話す",
+        "stop": "停止",
+        "listening": "聞いています...",
+        "thinking": "考え中...",
+        "analyzing": "分析中",
+        "welcome": "こんにちは！私はあなたのAIデータアナリストです。<b>注文</b>データについて質問してください。"
+    },
+    "hero": {
+        "badge": "Snowflake Cortex AIを搭載",
+        "title": "データを",
+        "titleGradient": "意思決定に変換",
+        "subtitle": "SQLは不要です。質問するだけ。自然言語または音声コマンドを使用して、Snowflakeデータウェアハウスから即座に洞察を得られます。",
+        "startAnalyzing": "分析を開始",
+        "seeHowItWorks": "仕組みを見る",
+        "fasterInsights": "より速い洞察",
+        "sqlRequired": "SQL不要",
+        "available": "利用可能"
+    }
+}

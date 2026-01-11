@@ -12,34 +12,69 @@ router.get("/orders", async (req, res) => {
 
 // Chat route
 router.post("/ask", async (req, res) => {
-  const { question } = req.body || {};
+  const { question, language = 'en', history = [] } = req.body || {};
 
   if (!question) {
     return res.json({ answer: "Please ask a question." });
   }
 
   try {
-    const ai = await generateAIResponse(question);
+    // Pass language and history to AI
+    const ai = await generateAIResponse(question, language, history);
 
     // Generate Audio for the final answer (Text or SQL-result)
     let finalAnswer = "";
+    let englishAnswer = ai.englishAnswer; // Might be undefined if SQL
+
     if (ai.type === "text") {
       finalAnswer = ai.text;
     } else {
       // SQL reply
       const rows = await executeQuery(ai.sql);
-      finalAnswer = generateAnswerFromResult(ai.sql, rows);
+
+      // Intent Chaining: Use AI to answer based on data
+      const { summarizeData } = await import("../ai/cortex.intent.js");
+      englishAnswer = await summarizeData(ai.englishQuestion || question, rows);
+      finalAnswer = englishAnswer;
+
+      // Translate SQL answer back if needed
+      if (language !== 'en') {
+        const translateBackSQL = `
+          SELECT SNOWFLAKE.CORTEX.TRANSLATE(
+            '${finalAnswer.replace(/'/g, "''")}',
+            'en',
+            '${language}'
+          ) AS TRANSLATED;
+        `;
+        const transRows = await executeQuery(translateBackSQL);
+        if (transRows[0]?.TRANSLATED) {
+          finalAnswer = transRows[0].TRANSLATED;
+        }
+      }
     }
 
     // Call Murf
     let audioData = null;
     try {
-      if (ai.audio) { 
+      if (ai.audio) {
         audioData = ai.audio;
       } else {
         console.log("Generating TTS for result:", finalAnswer);
         const { generateSpeech } = await import("../services/murf.service.js");
-        const speechResult = await generateSpeech(finalAnswer);
+
+        // Voice Map (duplicated from intent for now)
+        const voiceMap = {
+          'en': 'en-US-ken',
+          'es': 'es-MX-Carlos',
+          'fr': 'fr-FR-Josephine',
+          'de': 'de-DE-Jan',
+          'it': 'it-IT-Valerio',
+          'ja': 'ja-JP-Sakura',
+          'hi': 'hi-IN-Kabir'
+        };
+        const voiceId = voiceMap[language] || 'en-US-ken';
+
+        const speechResult = await generateSpeech(finalAnswer, voiceId);
         if (speechResult?.encodedAudio) {
           audioData = speechResult.encodedAudio;
         } else if (speechResult?.audioFile) {
@@ -51,8 +86,9 @@ router.post("/ask", async (req, res) => {
     }
 
     res.json({
-      question,
-      answer: finalAnswer,
+      question: ai.englishQuestion || question, // Return English question if translated
+      answer: finalAnswer, // Return translated answer for display
+      englishAnswer: englishAnswer, // Return English answer for history
       rows: ai.rows || [], // If we had rows from SQL
       audio: audioData
     });

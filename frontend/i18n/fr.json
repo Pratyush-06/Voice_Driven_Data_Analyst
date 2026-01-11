@@ -1,0 +1,31 @@
+{
+    "nav": {
+        "features": "Fonctionnalités",
+        "howItWorks": "Comment Ça Marche",
+        "benefits": "Avantages",
+        "launchChat": "Lancer le Chat"
+    },
+    "chat": {
+        "title": "Analyste Cortex",
+        "connected": "Connecté",
+        "placeholder": "Posez une question sur vos données...",
+        "send": "Envoyer",
+        "speak": "Parler",
+        "stop": "Arrêter",
+        "listening": "Écoute...",
+        "thinking": "Réflexion...",
+        "analyzing": "Analyse",
+        "welcome": "Bonjour ! Je suis votre Analyste de Données IA. Interrogez-moi sur vos données de <b>Commandes</b>."
+    },
+    "hero": {
+        "badge": "Propulsé par Snowflake Cortex AI",
+        "title": "Transformez les Données en",
+        "titleGradient": "Décisions",
+        "subtitle": "Oubliez le SQL. Demandez simplement. Obtenez des informations instantanées de votre entrepôt de données Snowflake en utilisant le langage naturel ou des commandes vocales.",
+        "startAnalyzing": "Commencer l'Analyse",
+        "seeHowItWorks": "Voir Comment Ça Marche",
+        "fasterInsights": "Informations Plus Rapides",
+        "sqlRequired": "SQL Requis",
+        "available": "Disponible"
+    }
+}

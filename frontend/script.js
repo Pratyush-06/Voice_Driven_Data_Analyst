@@ -1,9 +1,18 @@
 let mediaRecorder;
 let audioChunks = [];
 let isRecording = false;
+let chatHistory = []; // Store {role: 'user'|'model', content: string}
 
 // Initialize with welcome message
 document.addEventListener('DOMContentLoaded', () => {
+  // Load saved language from landing page (for chat messages only, not UI)
+  const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+  const langSelect = document.getElementById('language-select');
+  if (langSelect) {
+    langSelect.value = savedLang;
+  }
+
+  // Add welcome message (always in English)
   addMessage("Hello! I'm your AI Data Analyst. Ask me about your <b>Orders</b> data.", "bot", false, true);
 });
 
@@ -35,13 +44,27 @@ async function askQuestion(overrideText = null, isVoice = false) {
   const loadingId = addMessage("Thinking...", "bot", true);
 
   try {
+    const lang = document.getElementById("language-select").value;
+
+    // Prepare history (limit to last 10 items)
+    const historyContext = chatHistory.slice(-10);
+
     const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, language: lang, history: historyContext }),
     });
 
     const data = await response.json();
+
+    // Generate Audio for the final answer (Text or SQL-result)
+    // Generate Audio for the final answer (Text or SQL-result)
+    // Update History
+    chatHistory.push({ role: "user", content: data.englishQuestion || data.question || question }); // Use English Question
+    if (data.answer) {
+      // If we have an englishAnswer (from backend) use it, otherwise use the display answer (fallback)
+      chatHistory.push({ role: "model", content: data.englishAnswer || data.answer });
+    }
 
     // Remove loading
     const loadingElem = document.getElementById(loadingId);
@@ -195,7 +218,8 @@ async function sendAudioToDeepgram(audioBlob) {
   const loadingId = addMessage("Listening...", "bot", true); // Temporary status
 
   try {
-    const response = await fetch("https://api.deepgram.com/v1/listen?model=nova-2&language=en", {
+    const lang = document.getElementById("language-select").value;
+    const response = await fetch(`https://api.deepgram.com/v1/listen?model=nova-2&language=${lang}`, {
       method: "POST",
       headers: {
         "Authorization": `Token ${key}`,
@@ -229,4 +253,10 @@ document.getElementById("questionInput").addEventListener("keypress", function (
   if (e.key === "Enter") {
     askQuestion();
   }
+});
+
+// Language switcher
+document.getElementById("language-select").addEventListener("change", async function (e) {
+  await i18n.loadLanguage(e.target.value);
+  console.log(`Language switched to: ${e.target.value}`);
 });

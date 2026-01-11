@@ -1,18 +1,18 @@
 import axios from "axios";
 
-export async function generateSpeech(text) {
+export async function generateSpeech(text, voiceId = "en-US-ken") {
     try {
         const response = await axios.post(
             "https://api.murf.ai/v1/speech/generate",
             {
-                voiceId: process.env.MURF_VOICE_ID || "en-US-ken", 
+                voiceId: voiceId,
                 style: "Promo",
                 text: text,
                 rate: 0,
                 pitch: 0,
                 sampleRate: 48000,
                 format: "MP3",
-                encodeAsBase64: true, 
+                encodeAsBase64: true,
             },
             {
                 headers: {
@@ -25,6 +25,6 @@ export async function generateSpeech(text) {
         return response.data;
     } catch (error) {
         console.error("Murf TTS Error:", error.response?.data || error.message);
-        return null; 
+        return null;
     }
 }

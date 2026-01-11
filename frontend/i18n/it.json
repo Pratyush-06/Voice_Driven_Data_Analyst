@@ -1,0 +1,31 @@
+{
+    "nav": {
+        "features": "Caratteristiche",
+        "howItWorks": "Come Funziona",
+        "benefits": "Vantaggi",
+        "launchChat": "Avvia Chat"
+    },
+    "chat": {
+        "title": "Analista Cortex",
+        "connected": "Connesso",
+        "placeholder": "Fai una domanda sui tuoi dati...",
+        "send": "Invia",
+        "speak": "Parla",
+        "stop": "Ferma",
+        "listening": "Ascolto...",
+        "thinking": "Pensiero...",
+        "analyzing": "Analisi",
+        "welcome": "Ciao! Sono il tuo Analista Dati IA. Chiedimi dei tuoi dati <b>Ordini</b>."
+    },
+    "hero": {
+        "badge": "Alimentato da Snowflake Cortex AI",
+        "title": "Trasforma i Dati in",
+        "titleGradient": "Decisioni",
+        "subtitle": "Dimentica SQL. Chiedi semplicemente. Ottieni informazioni istantanee dal tuo data warehouse Snowflake usando il linguaggio naturale o comandi vocali.",
+        "startAnalyzing": "Inizia Analisi",
+        "seeHowItWorks": "Vedi Come Funziona",
+        "fasterInsights": "Informazioni Più Veloci",
+        "sqlRequired": "SQL Richiesto",
+        "available": "Disponibile"
+    }
+}
