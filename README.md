@@ -15,7 +15,6 @@ This system leverages **Snowflake Cortex** to translate natural language intent 
 
 Unlike standard chatbots, this application orchestrates a **Retrieval-Augmented Generation (RAG)-style workflow for structured data**, where AI reasoning is combined with live SQL execution on Snowflake.
 
-```mermaid
 graph TD
     User((User)) -->|Voice / Text Input| Client[Frontend Interface]
 
@@ -35,6 +34,7 @@ graph TD
     API -->|Natural Language Answer| Client
     API -->|Text| TTS[Murf API]
     TTS -->|Audio Response| Client
+
 
 ## ⚙️ Setup & Installation
 
