@@ -16,7 +16,7 @@ class I18n {
     async loadLanguage(lang) {
         try {
             if (!this.translations[lang]) {
-                const response = await fetch(`/i18n/${lang}.json`);
+                const response = await fetch(`i18n/${lang}.json`);
                 if (!response.ok) {
                     console.warn(`Failed to load ${lang}.json, falling back to ${this.fallbackLang}`);
                     lang = this.fallbackLang;

@@ -79,7 +79,3 @@ The system is connected to the TPCH dataset. Try asking:
     "Show me the latest 5 orders."
 
     "Which customer has the highest order price?"
-
-📄 License
-
-This project is for educational purposes.
